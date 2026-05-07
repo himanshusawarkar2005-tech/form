@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 20px auto; 
+            background-color: #f0f4f8; 
+            color: #333; 
+            padding: 20px; 
+        }
+        h1 { 
+            color: #0066ff; 
+            text-align: center; 
+        }
+        h2 { 
+            color: #d35400; 
+            border-bottom: 2px solid #e35c02; 
+            padding-bottom: 10px; 
+        }
+        .logo { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        .logo img { 
+            max-width: 200px; 
+            height: auto; 
+            border-radius: 50%; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        form { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+        }
+        fieldset { 
+            border: 2px solid #3498db; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+            padding: 20px; 
+        }
+        legend { 
+            font-weight: bold; 
+            color: #3498db; 
+            padding: 0 10px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            font-weight: bold; 
+            color: #34495e; 
+        }
+        input, 
+        select, 
+        textarea { 
+            width: 100%; 
+            padding: 12px; 
+            margin-bottom: 15px; 
+            border: 1px solid #bdc3c7; 
+            border-radius: 6px; 
+            box-sizing: border-box; 
+            font-size: 16px; 
+        }
+        input:focus, 
+        select:focus, 
+        textarea:focus { 
+            border-color: #3498db; 
+            outline: none; 
+            box-shadow: 0 0 5px rgba(52,152,219,0.3); 
+        }
+        button { 
+            background: #27ae60; 
+            color: white; 
+            padding: 15px 30px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 18px; 
+            width: 100%; 
+        }
+        button:hover { 
+            background: #229954; 
+        }
+        .links { 
+            text-align: center; 
+            margin-top: 20px; 
+        }
+        .links a { 
+            color: #3498db; 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-weight: bold; 
+        }
+        .links a:hover { 
+            text-decoration: underline; 
+        }
+        .required { 
+            color: red; 
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            form { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <!-- Replace with a web URL or relative path like 'images/logo.webp' -->
+        <img src="file:///C:/Users/sonwa/Downloads/slide01.webp" alt="University Logo">
+        <h1>Student Registration Form</h1>
+    </div>
+    
+    <form id="registrationForm" novalidate>
+        <fieldset>
+            <legend>Personal Information</legend>
+            <label for="uname">User Name <span class="required">*</span>:</label>
+            <input type="text" id="uname" name="uname" required minlength="2">
+            
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="3"></textarea>
+            
+            <label for="pincode">Pincode:</label>
+            <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" maxlength="6">
+            
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city">
+            
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state">
+            
+            <label for="country">Country:</label>
+            <input type="text" id="country" name="country" value="India">
+            
+            <label for="phone">Phone Number <span class="required">*</span>:</label>
+            <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}">
+            
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+            
+            <label for="email">Email ID <span class="required">*</span>:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="pan">PAN Number:</label>
+            <input type="text" id="pan" name="pan" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}">
+            
+            <label for="aadhar">Aadhar Number:</label>
+            <input type="text" id="aadhar" name="aadhar" pattern="[0-9]{12}" maxlength="12">
+        </fieldset>
+        
+        <fieldset>
+            <legend>Educational & Personal Details</legend>
+            <label for="education">Education <span class="required">*</span>:</label>
+            <select id="education" name="education" required>
+                <option value="">--select--</option>
+                <option value="SSC">SSC</option>
+                <option value="HSC">HSC</option>
+                <option value="Graduate">Graduate</option>
+                <option value="Post Graduate">Post Graduate</option>
+            </select>
+            
+            <label>Gender <span class="required">*</span>:</label>
+            <select id="gender" name="gender" required>
+                <option value="">--select--</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <label for="hobbies">Hobbies:</label>
+            <select id="hobbies" name="hobbies" multiple>
+                <option value="Reading">Reading</option>
+                <option value="Gaming">Gaming</option>
+                <option value="Dancing">Dancing</option>
+                <option value="Writing">Writing</option>
+                <option value="Grading">Grading</option>
+            </select>
+            
+            <label for="password">Create Password <span class="required">*</span>:</label>
+            <input type="password" id="password" name="password" required minlength="8">
+        </fieldset>
+        
+        <button type="submit">Register Now</button>
+        
+        <div class="links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+    </form>
+
+    <script>
+        // Form submission handler with basic validation and alert
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent default submit
+            
+            // Simple check if required fields are filled
+            const requiredFields = ['uname', 'phone', 'email', 'education', 'gender', 'password'];
+            let isValid = true;
+            requiredFields.forEach(field => {
+                if (!document.getElementById(field).value.trim()) {
+                    isValid = false;
+                    alert(field.toUpperCase() + ' is required!');
+                    return;
+                }
+            });
+            
+            if (isValid) {
+                alert('Registration successful! Check console for form data.');
+                console.log('Form Data:', new FormData(this));
+                // Here, you could send data to a server via fetch()
+            }
+        });
+
+        // Auto-format phone number (India 10 digits)
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+    </script>
+</body>
+</html>
